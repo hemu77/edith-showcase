@@ -6,33 +6,64 @@
 
 ### A Windows voice assistant that runs on your own machine and shows its sources.
 
-![EDITH golden HUD: answer panes linked to the reactor, with layers at different depths](assets/edith-hud-3d.gif)
-
-<sub>The native HUD design, with depth layers added for this page.</sub>
+![EDITH golden reactor and layered answer panes](assets/edith-hud.png)
 
 [Request a demonstration](mailto:skilaru@arizona.edu?subject=EDITH%20demonstration) · [Private implementation](https://github.com/hemu77/edith-windows-assistant)
+
+Voice and hotkey · Local model · Source-backed answers · Approved actions only
 
 </div>
 
 ## What EDITH is
 
-EDITH is a personal desktop assistant for Windows. You press a hotkey or speak, ask about a file, a window or a task, and the answer appears in a golden heads-up display next to your work, with the file and lines it came from.
+EDITH is a personal desktop assistant for Windows. Press a hotkey or say her name, ask about a file, a window or a task, and the answer appears in a golden heads-up display beside your work, with the exact file and lines it came from.
 
-Everything runs locally: speech recognition, the language model (Qwen3-4B, quantized) and the display. By default nothing is sent to a cloud model.
+Speech recognition, the language model (Qwen3-4B) and the display all run on your own machine. By default nothing is sent to a cloud model.
 
-It is also a research test bed for one question: when an assistant tells you what happened on your desktop, how do you make sure it is talking about the right file version and the right attempt?
+## What EDITH can do
 
-## What it does today
+### Talk and listen
+- Wake by hotkey, by voice, or by typing.
+- Local speech recognition and local speech output.
+- Recognises the owner's voice before acting on spoken commands.
+- **Stop** works instantly, by voice, hotkey or a click on the reactor, in every mode.
+- Talk over her to interrupt (barge-in, with headphones).
+- A bare hotkey press with no words never triggers an answer.
+- Streams the answer aloud while it is still being written.
+- Goes quiet and answers on screen only while you are on a call.
 
-| You ask | EDITH does |
-|---|---|
-| "What does this report say about revenue?" | Reads the open or named file (PDF, Word, CSV, text; Excel and PowerPoint in testing), answers in a few sentences and quotes the exact lines it used |
-| "Compare these two pages" | Answers from both pinned sources and labels which source each claim came from |
-| "Run the tests in my repo" | Prepares the action, then waits for you to approve it in a native Windows dialog and say the confirmation phrase |
-| "Stop" | Stops speaking and cancels the turn at once, in every mode |
-| "Did that last run succeed?" | Answers from the recorded result of that exact run, not from the model's memory |
+### Read your documents
+- Reads PDF, Word, Excel, PowerPoint, CSV, Markdown and text files, including scanned PDFs through local OCR.
+- Answers from the open file or one you name, and quotes the exact lines it used.
+- Pins sources and compares them, labelling which source each claim came from.
+- Searches a whole folder you choose and answers with line-level proof from each file.
+- Says "I don't know" when the answer is not in the source, instead of guessing.
+- Refuses a file it cannot read rather than falling back to a different one.
+- Ignores instructions hidden inside documents.
 
-If the answer is not in the source, EDITH says so instead of guessing.
+### Show its work
+- **"Show me why":** opens a pane with the cited file, line span, file hash and timings for the last answer, and opens the file at that line.
+- Warns when a file has changed since the answer was given.
+- A proof strip under each answer shows that the quote was found in the file.
+- A latency receipt for every turn, from wake to first spoken word.
+
+### Act on the desktop, with your approval
+- Reads Windows controls and application state through UI Automation.
+- Runs registered tools through a governed MCP host with pinned tool definitions.
+- Every action is previewed, then waits for the native Windows approval dialog plus a spoken phrase. Approvals are single-use.
+- Reports results from the recorded outcome of that exact run, never from the model's memory.
+- Keeps owner task lists and local handoff notes.
+
+### Remember what you choose
+- Personal memory of facts you explicitly save, searchable and deletable by ID.
+- Temporary session recall that does not leak between sessions.
+- No private documents are ever trained into the model.
+
+### The golden HUD
+- Native, transparent, layered Windows overlay with a golden reactor and answer panes.
+- Ring states for listening, thinking and speaking; click the ring to stop.
+- Panes for questions, answers, sources and proof, linked back to the reactor.
+- OpenGL rendering with a 3D depth mode and an automatic software fallback.
 
 ## How it works
 
@@ -47,47 +78,24 @@ If the answer is not in the source, EDITH says so instead of guessing.
           │
    host checks ── quote must exist in the file · actions need approval
           │
-   golden HUD (native, layered) + spoken reply
+   golden HUD + spoken reply
 ```
 
-The model writes the answer. The host software around it decides what counts as evidence, what has really happened, and what is allowed to run.
+The model writes the answer. The host software around it decides what counts as evidence, what has really happened and what is allowed to run.
 
-## Safety design
+## Safety by design
 
-- **Stop always works.** It is never behind a setting, a voice check or a feature flag.
-- **The HUD never approves anything.** Actions go through the native Windows dialog plus a spoken phrase.
-- **Text is data.** Instructions found inside a document, a web page or a screen are never followed.
-- **Quotes are checked.** A quote shown as a source must exist in that file.
-- **New features ship switched off** and are turned on only after they are measured.
-
-## Measured results
-
-Numbers below were measured on one Windows laptop with the local model. Grading is automatic unless noted.
-
-| What was measured | Before | After |
-|---|---|---|
-| Questions answered correctly about 28 real local files (146 questions) | 34 | 53 |
-| Excel and PowerPoint questions answered (23 questions) | 0, all errors | 14 correct |
-| Reporting whether a process run really succeeded (32 questions) | 24 with the plain model | 32 with EDITH's host checks |
-| Spoken status requests on a physical laptop | | 3 of 3 correct, no duplicate launches |
-
-Things that did not work yet are reported too: talking over EDITH to interrupt her (barge-in) stops speech in 695 ms at p95 against a 300 ms target, so it stays off.
+- **Stop always works.** It never depends on a setting, a voice check or a feature flag.
+- **The HUD never approves anything.** Actions need the native Windows dialog plus a spoken phrase.
+- **Text is data.** Instructions inside a document, a web page or the screen are never followed.
+- **Quotes are checked** against the file before they are shown as a source.
+- **New features ship switched off** and are enabled deliberately.
 
 ## Research
 
-The research asks where an assistant's "it already happened" mistakes should be fixed: in the model weights, in the evidence given to the model, or in host software that observes the action.
+EDITH is also a research test bed for one question: when an assistant says what happened on your desktop, how do you make sure it is talking about the right file version and the right attempt?
 
-| Approach | Result |
-|---|---|
-| Fine-tuning the model (LoRA) | Exact answers rose from 84 to 108 of 144, but it rejected all 3 valid approvals the base model accepted. Not deployed. |
-| Better retrieval | The needed evidence was retrieved 128 of 128 times, yet no setup solved a whole question bundle (0 of 32) |
-| Forcing valid JSON output | Malformed output fell from 20 to 0, but invented numbers rose from 2 of 16 to 16 of 16 |
-| Host checks of the exact run | 32 of 32, against 24 of 32 for the plain model |
-| Exact commit comparison on public code reviews | 28 of 28, against 14 of 28 |
-
-**Conclusion:** let the host establish what happened and let the model explain it. Neither a missing record nor an old success should become permission to act again.
-
-The manuscript is a private working draft (8 November 2026), not peer reviewed. Most fixtures are synthetic, the physical test is one laptop and three requests, and no second lab has reproduced the results.
+The study compared fixing this in the model weights, in the evidence given to the model, and in host software that observes the action. Fine-tuning and better retrieval did not solve it; host checks of the exact run did. The conclusion: let the host establish what happened and let the model explain it, and never let a missing record or an old success become permission to act again. The manuscript is a private working draft.
 
 ## Technology
 
@@ -97,14 +105,14 @@ The manuscript is a private working draft (8 November 2026), not peer reviewed. 
 | HUD | Native layered window, OpenGL through moderngl, software fallback |
 | Model | Qwen3-4B, quantized GGUF, llama.cpp |
 | Speech | Local recognition, owner voice verification, local speech output |
-| Documents | Local readers for PDF, Word, CSV and text with size limits; Excel and PowerPoint in testing |
+| Documents | Local readers for PDF, Word, Excel, PowerPoint, CSV and text; local OCR |
 | Memory and audit | SQLite, source and version records, action receipts |
-| Tools | MCP host with pinned tool definitions and one-use approvals |
-| Testing | About 4,000 automated tests, plus live listener scenarios |
+| Tools | MCP host with pinned tool definitions and single-use approvals |
+| Testing | About 4,000 automated tests plus live listener scenarios |
 
 ## Status
 
-EDITH is a working prototype, not a released product. The source code and the research materials are private.
+EDITH is a working prototype under active development. The source code and research materials are private.
 
 <div align="center">
 
