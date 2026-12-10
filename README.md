@@ -48,6 +48,10 @@ A 10-second design render of the 3D HUD direction: ready, listening, thinking, s
 
 This GIF is a design render made offscreen with three.js for this page. EDITH's own HUD is native Python (Win32 layered window with OpenGL through moderngl) and has no web or JavaScript layer. Its real-depth mode exists on a feature branch behind the `hud_gl_depth` flag, which is off; it is not yet switched on because its cost to model speed has not been measured on a quiet machine.
 
+![EDITH Halo panels designed in Spline: an answer pane, a definition pane and an approval-waiting pane linked to the reactor by filaments](assets/edith-halo-spline.png)
+
+The Halo layout, designed in Spline: answers sit in angled panes at different depths, each linked back to the reactor. The right pane shows a task waiting for the Windows approval dialog, because EDITH never approves anything from the HUD.
+
 <details><summary>Earlier still of the native HUD</summary>
 
 ![EDITH golden reactor and layered conversation panes](assets/edith-hud.png)
