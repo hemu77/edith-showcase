@@ -42,9 +42,17 @@ The goal is accessible, private assistance with reading, comparing, remembering 
 
 ## The golden HUD
 
+![EDITH 3D HUD: reactor, question, sourced answer and proof panes, then Stop](assets/edith-hud-3d.gif)
+
+A 10-second design render of the 3D HUD direction: ready, listening, thinking, speaking with a source pane and a proof pane, then Stop. The rings sit at different depths and the panes are placed in 3D with perspective. The content is synthetic demo data.
+
+This GIF is a design render made offscreen with three.js for this page. EDITH's own HUD is native Python (Win32 layered window with OpenGL through moderngl) and has no web or JavaScript layer. Its real-depth mode exists on a feature branch behind the `hud_gl_depth` flag, which is off; it is not yet switched on because its cost to model speed has not been measured on a quiet machine.
+
+<details><summary>Earlier still of the native HUD</summary>
+
 ![EDITH golden reactor and layered conversation panes](assets/edith-hud.png)
 
-Existing project visual of the native golden reactor and layered-answer design. This is not a new recording of the October 23 tests, proof of speech accuracy, or a promise that every displayed interaction works on every device. The private repository contains implementation details and the verification record.
+</details>
 
 ## Research: When should a desktop assistant look again? Evidence binding in Qwen3-4B
 
@@ -134,6 +142,23 @@ Offline use requires installing model and speech assets first. Optional network 
 
 ## Recent engineering work
 
+**December 2026.** All new behaviour ships behind flags that are off by default, and every number below was measured on one Windows laptop with a local Qwen3-4B. Grading is automatic unless stated.
+
+| Area | What changed | Measured result |
+|---|---|---|
+| Reading local documents | Excerpt reading, safer explicit-path handling, planted-instruction lines dropped | Strict auto-graded set of 146 questions over 28 real files: 34 correct before, 53 after |
+| Excel and PowerPoint | New standard-library reader with size caps, hidden-content markers and refusal of unsafe XML | 23 xlsx/pptx questions: 0 answerable before (all errors), 14 correct after |
+| Answer grounding | A quote must answer the question or EDITH says she does not know | Possible made-up answers fell in testing, but review found a remaining number-quoting bug, so this change is not merged |
+| Latency X-ray | One timing receipt per turn: wake, speech end, recognition, first token, first audio | Merged behind `latency_xray` |
+| Barge-in | Talking over EDITH stops her speech; Stop itself is unchanged | Headphones only. Measured p95 695 ms against a 300 ms target, so it stays off |
+| HUD Stop | Clicking the ring stops speech in the new HUD motion; Stop always lands after late writes | Merged, full test suite passing apart from known audio-device tests |
+| "Show me why" | After an answer, a pane shows the cited file, line span, hashes and timings; it never runs a file | Feature branch, 57 tests |
+| Room awareness | Quiet, HUD-only answers during a call, using OS signals only | Spike: keep the call signal; headphones alone are not a good trigger |
+
+Reviews are adversarial: each change is checked by a separate reviewer model with its own probes, and several changes above were rejected and reworked before merging. One rejection caught a change that improved the score only by matching the grader's wording; it was reverted.
+
+### October 2026
+
 October 25 adds practical coordination around reading: turn a source discussion into explicit tasks, revisit them in Personal mode, and export a local handoff without sending anything. Named environment-variable diagnostics show only configured/empty/missing, not credential values or remote validity.
 
 These are development changes in [private PR #1](https://github.com/hemu77/edith-windows-assistant/pull/1), not a claim of a merged or production-certified release.
@@ -152,7 +177,7 @@ The private handoff separates reproduced failures, regression tests, live typed 
 | Native presentation | OpenGL/moderngl, software fallback, transparent layered windows and interactive panes |
 | Control center | React, TypeScript and Vite; separate from the native golden HUD |
 | Local inference | Quantized GGUF through llama.cpp; original Qwen3-4B deployment retained |
-| Speech | Local capture/VAD, Faster Whisper recognition, owner verification and Windows speech playback |
+| Speech | Local capture/VAD, local speech recognition, owner voice verification and local speech playback |
 | Documents | Local parsers, structured table calculations and bounded source extraction |
 | Memory and audit | SQLite, source/version metadata, approved-fact retrieval and action receipts |
 | Tools | MCP/JSON-RPC, pinned definitions, scoped approvals and bounded process lifetime |
