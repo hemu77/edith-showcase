@@ -6,7 +6,9 @@
 
 ### A Windows voice assistant that runs on your own machine and shows its sources.
 
-![EDITH golden reactor and layered answer panes in 3D](assets/edith-hud-3d.gif)
+![The EDITH HUD in 3D, turned to show the front, sides, back, top and underside](assets/edith-hud-3d.gif)
+
+<sub>The EDITH HUD rendered in 3D. In use it faces you and stays still; here it is turned to show every side.</sub>
 
 [Request a demonstration](mailto:skilaru@arizona.edu?subject=EDITH%20demonstration) · [Private implementation](https://github.com/hemu77/edith-windows-assistant)
 
