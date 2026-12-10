@@ -6,7 +6,7 @@
 
 ### A Windows voice assistant that runs on your own machine and shows its sources.
 
-![EDITH golden reactor and layered answer panes](assets/edith-hud.png)
+![EDITH golden reactor and layered answer panes in 3D](assets/edith-hud-3d.gif)
 
 [Request a demonstration](mailto:skilaru@arizona.edu?subject=EDITH%20demonstration) · [Private implementation](https://github.com/hemu77/edith-windows-assistant)
 
