@@ -8,10 +8,10 @@
 
 <p>
 <img src="https://img.shields.io/badge/Windows-native-0b1220?style=flat-square&logo=windows&logoColor=d8a84e&labelColor=0b1220&color=1c2333" alt="Windows native">
-<img src="https://img.shields.io/badge/Model-Qwen3--4B%20local-0b1220?style=flat-square&labelColor=0b1220&color=1c2333" alt="Local Qwen3-4B">
+<img src="https://img.shields.io/badge/AI-fully%20on%20device-0b1220?style=flat-square&labelColor=0b1220&color=1c2333" alt="AI fully on device">
 <img src="https://img.shields.io/badge/Speech-fully%20local-0b1220?style=flat-square&labelColor=0b1220&color=1c2333" alt="Fully local speech">
-<img src="https://img.shields.io/badge/HUD-OpenGL%203D-0b1220?style=flat-square&labelColor=0b1220&color=1c2333" alt="OpenGL 3D HUD">
-<img src="https://img.shields.io/badge/Tools-MCP%20with%20approvals-0b1220?style=flat-square&labelColor=0b1220&color=1c2333" alt="MCP tools with approvals">
+<img src="https://img.shields.io/badge/HUD-3D-0b1220?style=flat-square&labelColor=0b1220&color=1c2333" alt="3D HUD">
+<img src="https://img.shields.io/badge/Actions-approval%20first-0b1220?style=flat-square&labelColor=0b1220&color=1c2333" alt="Actions need approval first">
 <img src="https://img.shields.io/badge/Tests-5%2C900%2B-0b1220?style=flat-square&labelColor=0b1220&color=1c2333" alt="More than 5,900 tests">
 </p>
 
@@ -55,12 +55,12 @@ EDITH can act on your desktop, but only after the native Windows approval dialog
 ## What is new in December 2026
 
 - **A HUD that shows the work.** A Control Center with a "needs you" card, a chip on each answer that names what answered and how long it took, and a calm note when you take over.
-- **One owner for every task.** Each task has a recorded life cycle that survives a restart, and EDITH reports its own status from that record.
+- **Tasks that survive a restart.** EDITH keeps an honest record of what each task is doing and reports its own status from it.
 - **Receipts with a verdict the model cannot write.** Code checks the run and decides between done, done but not verified, and failed.
 - **A hard stop.** Press Esc twice, or simply use your keyboard or mouse, and a running action stops.
-- **Faster simple answers.** Fixed rules, verified per-app memory and a small classifier get the first try. The local model runs only when they pass.
+- **Faster simple answers.** Simple requests take a fast path and never wait for the language model.
 - **Measured privacy.** A ledger of the network endpoints that EDITH's own processes use.
-- **Better ears.** A stronger local recogniser for the final text, and an experiment ledger that records what was tried and what was rejected.
+- **Better ears.** Stronger local speech recognition, and an experiment ledger that records what was tried and what was rejected.
 
 Most of these are opt-in while they are being proven. See [Status and roadmap](#status-and-roadmap).
 
@@ -77,7 +77,7 @@ Most of these are opt-in while they are being proven. See [Status and roadmap](#
 >
 > **You** &nbsp; *Volume down.*
 >
-> **EDITH** matches it with a fixed rule. The local model is never woken for it.
+> **EDITH** does it at once. The language model is never woken for it.
 >
 > **You** &nbsp; *Run the tests in my repo.*
 >
@@ -124,14 +124,14 @@ Most of these are opt-in while they are being proven. See [Status and roadmap](#
 - Warns when a file changed after the answer
 - A run receipt for finished work: what was heard, planned, checked and done
 - The verdict is computed by code; a model saying "tests passed" counts for nothing
-- A chip on every answer: which tier answered, and how long it took
+- A chip on every answer that shows how long it took
 
 </td>
 <td width="50%" valign="top">
 
 #### Act with your approval
-- Reads and controls Windows apps through Microsoft Hybrid Computer Use, with native UI Automation and Windows MCP as separately chosen providers
-- Runs tools through a governed MCP host
+- Reads and controls Windows apps, only with your approval
+- Runs tools through a governed host
 - Native approval dialog plus a spoken phrase, single use
 - A "needs you" queue that fails closed: after a restart, a waiting action is released, never run
 - Reports what really happened, from the recorded run
@@ -145,15 +145,15 @@ Most of these are opt-in while they are being proven. See [Status and roadmap](#
 - Hard stop: Esc twice, or any real key press, click or mouse movement, ends an action run
 - The HUD then says "You took over" and whether anything more was sent
 - Stop also closes every tool process EDITH started, children included
-- One task authority owns every task, so Stop reaches all of them at once
+- Stop reaches every running task at once
 
 </td>
 <td width="50%" valign="top">
 
 #### Answer fast when it can
-- A reflex ladder: fixed rules, then verified per-app memory, then a small classifier
-- The local Qwen3-4B model runs only when those tiers pass
-- The tiers only propose; approvals still apply to anything that changes your machine
+- Simple requests get a fast path, so most of them never wait for the language model
+- The local model takes over only for the rest
+- The fast path only proposes; approvals still apply to anything that changes your machine
 - Speech models load when first needed and unload when idle
 
 </td>
@@ -190,7 +190,7 @@ Every picture below is drawn by EDITH's own HUD code, offscreen, with sample con
 
 ![The EDITH HUD answering a question: the answer is written into the front pane while the reactor speaks, and a Control Center in the corner shows one action waiting for the owner](assets/edith-hud-answering.gif)
 
-The answer is written into the front pane while the reactor speaks it. While EDITH works, the chip on the pane counts the seconds. When the answer is complete, the chip names the tier that answered and its time.
+The answer is written into the front pane while the reactor speaks it. While EDITH works, the chip on the pane counts the seconds. When the answer is complete, the chip shows how long it took.
 
 The Control Center sits in the top left corner. Its "needs you" card states what EDITH wants to do, why, and with which arguments. There is no approve button on it, on purpose: approval happens in the Windows dialog or by the spoken phrase, never on the display. The badge beside the title reads **ON DEVICE** in gold only while a running egress ledger has counted no connection leaving the machine.
 
@@ -200,31 +200,6 @@ The Control Center sits in the top left corner. Its "needs you" card states what
 
 While EDITH is working in a window, a guard watches for you. Esc twice, a real key press, a click or a mouse movement stops the run. The card reads "Stopped.", the reactor dims, and for a few seconds a chip above it says what happened. "Nothing more was sent" appears only when the recorded run confirms it. A stopped run always needs a fresh approval before anything continues.
 
-### Which tier answered, and how fast
-
-<table>
-<tr>
-<td width="46%" valign="top">
-
-<img src="assets/edith-hud-timing-chip.gif" width="100%" alt="Four sample answers in turn; the chip on each pane reads RULES 2 MS, MEMORY 14 MS, WELLS 31 MS and QWEN 2.3 S">
-
-</td>
-<td width="54%" valign="top">
-
-Simple requests should not wait for a language model. EDITH tries a ladder of cheap tiers and stops at the first one that is confident:
-
-1. **Rules.** Fixed phrases mapped to controls that are already registered as safe.
-2. **Memory.** Per-app rows, written only after a verified result that you did not object to.
-3. **Wells.** A small classifier over those verified rows. It abstains when it is unsure.
-4. **Qwen.** The local Qwen3-4B model, for everything else.
-
-The chip on the pane names the tier and its time. The numbers in this picture are samples that show the format; they are not measurements.
-
-The tiers only propose. Anything that changes your machine still goes through the same ticket and approval path, and Stop is never matched or delayed by the ladder.
-
-</td>
-</tr>
-</table>
 
 ### Where is it?
 
@@ -253,7 +228,7 @@ Private and sensitive windows are refused before anything is read. A question th
 
 ![The EDITH HUD from the front, both sides, behind, above and below](assets/edith-hud-3d-views.png)
 
-The HUD is drawn as real geometry with OpenGL: the reactor's rings sit at different depths with solid edges, the core glows, and each answer pane is a slab you can see from the side. Seen from behind, a pane shows its words mirrored and dimmed like a hologram. In daily use it simply faces you and never moves while EDITH is answering.
+The HUD is drawn as real 3D geometry: the reactor's rings sit at different depths with solid edges, the core glows, and each answer pane is a slab you can see from the side. Seen from behind, a pane shows its words mirrored and dimmed like a hologram. In daily use it simply faces you and never moves while EDITH is answering.
 
 ![The idle EDITH HUD is turned to one side by hand, a caption reads "Demo view, press the reactor to stop, Home faces front", and it returns to the front](assets/edith-hud-demo-turn.gif)
 
@@ -278,17 +253,7 @@ Turning the scene is a demo you do by hand while EDITH is idle. A turned view ac
 
 ## Voice
 
-All speech stays on the machine.
-
-| Stage | What runs |
-|---|---|
-| Voice activity | Silero VAD v5 |
-| Final text | Parakeet TDT 0.6B, with a small streaming model for the live partial text |
-| End of turn | Trailing silence, with optional rules that read the live transcript so "turn the volume..." is not cut off |
-| Owner check | A speaker gate that compares the voice with the enrolled owner before anything acts |
-| Speech output | Kokoro, on the machine |
-
-Recognised commands pass through a small correction step for known mishearings. It covers whole commands only and never approval words.
+All speech stays on the machine: listening, recognition, the owner voice check and the spoken reply all run locally. Commands are checked against a small set of known mishearings, for whole commands only and never for approval words.
 
 ## Research
 
@@ -303,37 +268,22 @@ The study tested three places to fix this: the model's weights, the evidence giv
 
 Changes to voice, models, the interface or desktop control are decided by experiment, and every experiment gets a row in an append-only ledger: the question, the setup, the result and the decision. Rejections are recorded as carefully as adoptions. Some recent decisions:
 
-- A newer voice activity detector was measured against Silero on command clips over real room noise. Silero was kept.
+- A newer voice activity detector was measured against the current one on command clips over real room noise. The current one was kept.
 - Decoder hotwords were tried for a command word the recogniser kept mishearing. They did not help and were rejected; the decision was to extend the command correction step instead.
 - The suggestion to switch the microphone to a different Windows capture mode was tested with recordings. The current capture was kept.
-- Three ways to control Windows apps were compared on the same small task set before Microsoft Hybrid Computer Use was selected.
+- Three ways to control Windows apps were compared on the same small task set before one was selected.
 
 Raw recordings and other private data stay outside the repository and are referenced only by hash.
 
 
-## Technology
-
-| Layer | Stack |
-|---|---|
-| Desktop runtime | Python, Win32, Windows UI Automation |
-| Desktop control | Microsoft Hybrid Computer Use as a pinned local provider; native UI Automation and Windows MCP as alternatives |
-| HUD | Native layered window, OpenGL through moderngl, software fallback |
-| Model | Qwen3-4B, quantized GGUF, llama.cpp |
-| Fast tiers | Rules, verified per-app memory, a small numpy classifier over MiniLM embeddings |
-| Speech | Parakeet TDT 0.6B, Silero VAD v5, owner voice verification, Kokoro speech output |
-| Documents | Local readers for PDF, Word, Excel, PowerPoint, CSV and text; local OCR |
-| Tasks | One task authority, a run store on disk, receipts with computed verdicts |
-| Memory and audit | SQLite, source and version records, action receipts, egress ledger |
-| Tools | MCP host with pinned tool definitions, single-use approvals and contained child processes |
-| Testing | More than 5,900 automated tests, plus live listener scenarios |
 
 ## Status and roadmap
 
 EDITH is a working prototype in active development, built and used on one Windows laptop.
 
-**On by default:** the local model, local speech with Parakeet for the final text, sourced answers with checked quotes, approvals, and Stop.
+**On by default:** the local model, local speech, sourced answers with checked quotes, approvals, and Stop.
 
-**Opt-in, off by default while they are proven:** the 3D depth view and the December HUD additions, the Control Center, the "Show me why" pane and run receipts, the task authority and the "needs you" queue, the reflex ladder, the hard stop guard, the egress ledger, the tool containment, idle unloading of speech models, the pointer ring, and Hybrid Computer Use as the desktop provider.
+**Opt-in, off by default while they are proven:** the 3D depth view and the December HUD additions, the Control Center, the "Show me why" pane and run receipts, the "needs you" queue, the fast path, the hard stop guard, the egress ledger, the tool containment, idle unloading of speech models, the pointer ring, and the new desktop control provider.
 
 **Honest limits:** the December HUD additions are verified by tests and offscreen renders and still need time on a live desktop. Talking over EDITH needs headphones. The desktop provider comparison was a small sample on one machine.
 
@@ -356,6 +306,3 @@ The source code and research materials are private; demonstrations are available
 
 </div>
 
----
-
-<sub>EDITH began as a fork of the Apache-2.0 OpenJarvis project and has since developed its own desktop runtime, interface and safety design. It is not an official OpenJarvis product. Microsoft Hybrid Computer Use, Qwen, Parakeet, Silero and Kokoro belong to their respective authors and are used under their own licences.</sub>
