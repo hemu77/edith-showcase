@@ -260,30 +260,6 @@ The HUD is drawn as real geometry with OpenGL: the reactor's rings sit at differ
 Turning the scene is a demo you do by hand while EDITH is idle. A turned view accepts exactly two things, and the caption names them: a press on the reactor is still Stop, and Home faces it front again. The thin outline round the reactor is the very area the window treats as Stop in that view. Ask it to turn while EDITH is listening, thinking or speaking and it refuses.
 
 
-## How it works
-
-```mermaid
-flowchart LR
-    A["Voice, hotkey or typed request"] --> B["Speech recognition<br/>and owner voice check"]
-    B --> L{"Reflex ladder<br/>rules, memory, small classifier"}
-    L -->|"no tier is sure"| C["Source desk<br/>which file, which version, what was read"]
-    C --> D["Local Qwen3-4B<br/>answers only from what it was given"]
-    D --> E{"Host checks"}
-    E -->|"quote found in file"| F["Golden HUD and spoken reply"]
-    L -->|"a tier is sure: proposal"| G
-    E -->|"action requested"| G["Task authority<br/>one-use ticket, Windows dialog<br/>plus spoken phrase where required"]
-    G --> H["Tool runs; receipt written<br/>verdict computed by code"]
-    H --> F
-```
-
-The model writes the answer. The software around it decides what counts as evidence, what has really happened, and what is allowed to run.
-
-**One task authority.** A single component owns the state of every task. Workers report to it through messages and never change that state themselves. Each phase is written to disk, so after a crash the record says "interrupted" instead of pretending the work finished. Stop does not wait in a queue: every live task is cancelled before anything else is handled.
-
-**Receipts.** A run leaves a folder with its events, a receipt and a readable summary. The verdict is one of three: done, done but not verified, or failed with the phase that failed. The model may suggest what to check. It never writes the verdict.
-
-**Needs you.** An action that needs approval becomes exactly one waiting item with a single-use ticket. Approving it checks the arguments and the window again and runs it once. Saying no, pressing Stop, letting it expire or restarting EDITH all release it without running it.
-
 ## Safety by design
 
 | Principle | How EDITH enforces it |
