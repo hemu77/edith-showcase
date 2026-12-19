@@ -55,12 +55,12 @@ EDITH can act on your desktop, but only after the native Windows approval dialog
 ## What is new in December 2026
 
 - **A HUD that shows the work.** A Control Center with a "needs you" card, a chip on each answer that names what answered and how long it took, and a calm note when you take over.
-- **Tasks that survive a restart.** EDITH keeps an honest record of what each task is doing and reports its own status from it.
+- **One owner for every task.** Each task has a recorded life cycle that survives a restart, and EDITH reports its own status from that record.
 - **Receipts with a verdict the model cannot write.** Code checks the run and decides between done, done but not verified, and failed.
 - **A hard stop.** Press Esc twice, or simply use your keyboard or mouse, and a running action stops.
-- **Faster simple answers.** Simple requests take a fast path and never wait for the language model.
+- **Faster simple answers.** Fixed rules, verified per-app memory and a small classifier get the first try. The local model runs only when they pass.
 - **Measured privacy.** A ledger of the network endpoints that EDITH's own processes use.
-- **Better ears.** Stronger local speech recognition, and an experiment ledger that records what was tried and what was rejected.
+- **Better ears.** A stronger local recogniser for the final text, and an experiment ledger that records what was tried and what was rejected.
 
 Most of these are opt-in while they are being proven. See [Status and roadmap](#status-and-roadmap).
 
@@ -77,7 +77,7 @@ Most of these are opt-in while they are being proven. See [Status and roadmap](#
 >
 > **You** &nbsp; *Volume down.*
 >
-> **EDITH** does it at once. The language model is never woken for it.
+> **EDITH** matches it with a fixed rule. The local model is never woken for it.
 >
 > **You** &nbsp; *Run the tests in my repo.*
 >
@@ -124,7 +124,7 @@ Most of these are opt-in while they are being proven. See [Status and roadmap](#
 - Warns when a file changed after the answer
 - A run receipt for finished work: what was heard, planned, checked and done
 - The verdict is computed by code; a model saying "tests passed" counts for nothing
-- A chip on every answer that shows how long it took
+- A chip on every answer: which tier answered, and how long it took
 
 </td>
 <td width="50%" valign="top">
@@ -145,15 +145,15 @@ Most of these are opt-in while they are being proven. See [Status and roadmap](#
 - Hard stop: Esc twice, or any real key press, click or mouse movement, ends an action run
 - The HUD then says "You took over" and whether anything more was sent
 - Stop also closes every tool process EDITH started, children included
-- Stop reaches every running task at once
+- One task authority owns every task, so Stop reaches all of them at once
 
 </td>
 <td width="50%" valign="top">
 
 #### Answer fast when it can
-- Simple requests get a fast path, so most of them never wait for the language model
-- The local model takes over only for the rest
-- The fast path only proposes; approvals still apply to anything that changes your machine
+- A reflex ladder: fixed rules, then verified per-app memory, then a small classifier
+- The local language model runs only when those tiers pass
+- The tiers only propose; approvals still apply to anything that changes your machine
 - Speech models load when first needed and unload when idle
 
 </td>
@@ -190,7 +190,7 @@ Every picture below is drawn by EDITH's own HUD code, offscreen, with sample con
 
 ![The EDITH HUD answering a question: the answer is written into the front pane while the reactor speaks, and a Control Center in the corner shows one action waiting for the owner](assets/edith-hud-answering.gif)
 
-The answer is written into the front pane while the reactor speaks it. While EDITH works, the chip on the pane counts the seconds. When the answer is complete, the chip shows how long it took.
+The answer is written into the front pane while the reactor speaks it. While EDITH works, the chip on the pane counts the seconds. When the answer is complete, the chip names the tier that answered and its time.
 
 The Control Center sits in the top left corner. Its "needs you" card states what EDITH wants to do, why, and with which arguments. There is no approve button on it, on purpose: approval happens in the Windows dialog or by the spoken phrase, never on the display. The badge beside the title reads **ON DEVICE** in gold only while a running egress ledger has counted no connection leaving the machine.
 
@@ -200,6 +200,31 @@ The Control Center sits in the top left corner. Its "needs you" card states what
 
 While EDITH is working in a window, a guard watches for you. Esc twice, a real key press, a click or a mouse movement stops the run. The card reads "Stopped.", the reactor dims, and for a few seconds a chip above it says what happened. "Nothing more was sent" appears only when the recorded run confirms it. A stopped run always needs a fresh approval before anything continues.
 
+### Which tier answered, and how fast
+
+<table>
+<tr>
+<td width="46%" valign="top">
+
+<img src="assets/edith-hud-timing-chip.gif" width="100%" alt="Four sample answers in turn; the chip on each pane reads RULES 2 MS, MEMORY 14 MS, WELLS 31 MS and QWEN 2.3 S">
+
+</td>
+<td width="54%" valign="top">
+
+Simple requests should not wait for a language model. EDITH tries a ladder of cheap tiers and stops at the first one that is confident:
+
+1. **Rules.** Fixed phrases mapped to controls that are already registered as safe.
+2. **Memory.** Per-app rows, written only after a verified result that you did not object to.
+3. **Wells.** A small classifier over those verified rows. It abstains when it is unsure.
+4. **Model.** The local language model, for everything else.
+
+The chip on the pane names the tier and its time. The numbers in this picture are samples that show the format; they are not measurements.
+
+The tiers only propose. Anything that changes your machine still goes through the same ticket and approval path, and Stop is never matched or delayed by the ladder.
+
+</td>
+</tr>
+</table>
 
 ### Where is it?
 
@@ -253,7 +278,7 @@ Turning the scene is a demo you do by hand while EDITH is idle. A turned view ac
 
 ## Voice
 
-All speech stays on the machine: listening, recognition, the owner voice check and the spoken reply all run locally. Commands are checked against a small set of known mishearings, for whole commands only and never for approval words.
+All speech stays on the machine: listening, recognition of the final text with live partial text while you speak, end-of-turn detection that reads the live transcript, an owner voice check before anything acts, and the spoken reply. Recognised commands pass through a small correction step for known mishearings. It covers whole commands only and never approval words.
 
 ## Research
 
@@ -283,7 +308,7 @@ EDITH is a working prototype in active development, built and used on one Window
 
 **On by default:** the local model, local speech, sourced answers with checked quotes, approvals, and Stop.
 
-**Opt-in, off by default while they are proven:** the 3D depth view and the December HUD additions, the Control Center, the "Show me why" pane and run receipts, the "needs you" queue, the fast path, the hard stop guard, the egress ledger, the tool containment, idle unloading of speech models, the pointer ring, and the new desktop control provider.
+**Opt-in, off by default while they are proven:** the 3D depth view and the December HUD additions, the Control Center, the "Show me why" pane and run receipts, the task authority and the "needs you" queue, the reflex ladder, the hard stop guard, the egress ledger, the tool containment, idle unloading of speech models, the pointer ring, and the new desktop control provider.
 
 **Honest limits:** the December HUD additions are verified by tests and offscreen renders and still need time on a live desktop. Talking over EDITH needs headphones. The desktop provider comparison was a small sample on one machine.
 
