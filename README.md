@@ -287,6 +287,8 @@ All speech stays on the machine: listening, recognition of the final text with l
 
 The study tested three places to fix this: the model's weights, the evidence given to the model, and host software that observes the action. Fine-tuning and better retrieval did not solve it. Host checks of the exact run did. The conclusion that shapes EDITH: let the host establish what happened, let the model explain it, and never let a missing record or an old success become permission to act again.
 
+December's follow-up asked a sharper question: if the host knows which record is current, should it hide the old one, or show it and check the answer? Two new preregistered tests on public records gave a two-sided result. Rejecting any answer that the current record does not print caught the stale answers and beat hiding the old record for three of four models. It did worse when neither record held the fact. Knowing what is current is useful twice: once to choose the evidence, and again to check the reply.
+
 <sub>The manuscript is a private working draft.</sub>
 
 ### An experiment ledger
@@ -297,6 +299,8 @@ Changes to voice, models, the interface or desktop control are decided by experi
 - Decoder hotwords were tried for a command word the recogniser kept mishearing. They did not help and were rejected; the decision was to extend the command correction step instead.
 - The suggestion to switch the microphone to a different Windows capture mode was tested with recordings. The current capture was kept.
 - Three ways to control Windows apps were compared on the same small task set before one was selected.
+- Asking the same small model to double-check its own answer was tested in the research study. It helped some models and hurt another, so a self-check has to be measured on the exact model that will run it.
+- A plain host check, "is this answer printed in the current record?", was tested on fresh data after an early sign that it worked. The gain held for three of four models, and so did its limit. Both are recorded.
 
 Raw recordings and other private data stay outside the repository and are referenced only by hash.
 
