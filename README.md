@@ -4,7 +4,7 @@
 
 # E D I T H
 
-### Your desktop assistant. On your machine. With its sources.
+### A desktop assistant that runs locally and cites your documents.
 
 <p>
 <img src="https://img.shields.io/badge/Windows-native-0b1220?style=flat-square&logo=windows&logoColor=d8a84e&labelColor=0b1220&color=1c2333" alt="Windows native">
@@ -60,7 +60,7 @@ Protected desktop changes require a native Windows dialog and a spoken confirmat
 - **Works on a code project.** Where is the login handled, who calls this function, rename it everywhere, add a parameter, fix this traceback, write a test, undo that. Answers name the file and the line. EDITH never runs your code. It tells you the command.
 - **Works the PC by plain words.** Open apps, folders and settings pages, set the volume, press a control or request several steps. Protected changes require approval.
 - **Asks your files and keeps notes.** Answers from folders you named, with the exact words and where they stand. Notes, a list, and reminders that outlast a restart.
-- **Says "I am not sure".** A second look in code now stops most confident wrong facts in chat. See [How it is tested](#how-it-is-tested).
+- **Says "I am not sure".** In a check on rare facts, EDITH declined more often. It made fewer wrong claims and gave fewer correct answers. See [How it is tested](#how-it-is-tested).
 - **A HUD that shows each step.** The words it heard, the current step and the seconds, a thread to the window it reads, its own pointer on the control it is about to change, tables as cards, and a list of today's changes.
 
 The new abilities run in Attended mode, which is chosen at each start. The default start is Practice mode, where EDITH answers and nothing acts. See [Status and roadmap](#status-and-roadmap).
@@ -339,9 +339,9 @@ While EDITH is idle, hold the right mouse button on the reactor and drag to turn
 | Stop stays available | Stop does not depend on an owner voice check or an action approval |
 | Your hands win | With the hard stop guard on, Esc twice or any real key, click or mouse movement ends an action run, and a new approval is needed to continue |
 | The display never approves | Protected changes need the native Windows dialog and a spoken phrase. The HUD shows the state. |
-| Text is data | Instructions found in documents, web pages, mail, code files, control names or the screen are never followed |
+| Text is data | Page and file content can inform an answer. It cannot grant permission to make a protected change. |
 | Source checks | Ask my files checks quoted words against the file. A citation cannot guarantee that the answer interprets the right row or year. |
-| Verdicts are computed | Whether a task is done is decided by code over evaluated checks, not by the model |
+| Checking a change | EDITH looks for an expected result before marking a protected change as verified. An unconfirmed result can still mean something changed. |
 | Waiting for approval | Stop, expiry and a changed target cancel pending approval. The 24 December build can leave a restart scheduled if the process exits during its countdown. |
 | Optional tool host | The demonstration host limits the environment and can stop child processes. The packaged profiles have no configured tool servers. |
 | One provider per action | A failed desktop action is never retried through a second provider |
@@ -351,7 +351,7 @@ While EDITH is idle, hold the right mouse button on the reactor and drag to turn
 | The model does not pick the risky button | A request that sends or deletes is never worked out by the model: you name the button. The model's own choice of a link is switched off |
 | Some things are always refused | Passwords, codes, paying, turning protection off, running commands, installing, administrator rights |
 | Code is never run | EDITH edits a code project only behind the dialog, and tells you the command to run yourself |
-| Nothing acts by surprise | The default start is Practice mode, where nothing acts. Attended mode is chosen at each start, and newer features stay behind their own switches |
+| Desktop access | Practice starts by default with desktop actions disabled. You can choose Attended at launch. |
 
 ## Voice
 
@@ -407,11 +407,15 @@ EDITH is a working prototype on one Windows laptop. Only the automated suite and
 | Earlier Python functions, 150 MBPP tasks | 101 correct in each run, as reported. The prompts included a first assertion. |
 | Earlier instruction following, 150 IFEval prompts | 121 fully followed in each run, as reported on a reused sample. |
 | Earlier real-document questions | Correct answers rose from 14 to 23 of 95 answerable questions. Wrong answers also rose, from 11 to 25 across all 117 questions. A later change asks the reader to check some paraphrases against the quoted line. |
-| Free wording of commands | 2 wrong actions in 80 sentences, so it stays off |
+| Free wording of commands, 80 held-out sentences | Two rewrites would have triggered the wrong action. The test executed no desktop commands. This option stays off. |
 
 The two public-page sets used different questions and scoring rules. They replayed saved accessibility trees. Proposed clicks were logged without acting on the sites. A later wording change has no new held-out score here. Replays of previously seen tasks are excluded.
 
-App windows, chat, maths, Python, instruction following and document answers have yet to be measured on that exact build. The Python and instruction-following totals come from the earlier report. Individual verdicts were unavailable for a recount.
+The 24 December build has no comparable scores here for app windows, chat, maths, Python, instruction following or document answers. The Python and instruction-following totals come from the earlier report. Individual verdicts were unavailable for a recount.
+
+### A separate development check
+
+We read four new local sample pages in Edge and Chrome, then replayed the same 13 requests against each browser’s saved page data with actions disabled. The 24 December build picked excursions when asked for a hotel and a book. A development branch passed all 13 checks in each browser, including eight requests where the requested list or fields were missing. This small check leaves the two public-page scores above unchanged.
 
 ## Status and roadmap
 
