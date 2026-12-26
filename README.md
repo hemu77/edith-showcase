@@ -383,17 +383,17 @@ Raw recordings and other private data stay outside the repository and are refere
 
 ## How it is tested
 
-Everything below was measured on one Windows laptop with the small local model. The samples are small and most were scored once. The weak results are listed with the good ones.
+Everything below was measured on one Windows laptop with the small local model. The samples are small and most were scored once. Open answers were graded by AI agents, not by people. The weak results are listed with the good ones.
 
 | What was measured | Result |
 |---|---|
 | Automated tests | 11,831 passed and 4 failed. The 4 are one startup test in four variants |
 | Acceptance on the sealed package | 10 of 10 groups passed: dependencies, the approval dialog, launch, the HUD, documents, form controls and Office |
-| Reply drafts, 40 held-out tasks, each draft read by hand | 31 of 40 usable, 11 of 40 could be sent as written. 2 drafts stated a wrong fact, 2 decided something that was the owner's to decide, 1 greeted the wrong person. The older code scored 28 of 40, and the difference is inside the noise |
+| Reply drafts, 40 held-out tasks, each draft read once by an AI agent | 31 of 40 usable, 11 of 40 could be sent as written. 2 drafts stated a wrong fact, 2 decided something that was the owner's to decide, 1 greeted the wrong person. The older code scored 28 of 40, and the difference is inside the noise |
 | Web page tasks, 16 held-out tasks on 6 public pages new to EDITH | 5 of 16 right. In most misses the page had no list of the kind asked about; EDITH said so but still named a row. That wording was changed afterwards and has not been scored on fresh pages |
 | Letting the model choose a link | 16 of 20 right, but for 2 of 4 requests that should press nothing it picked a link that acts. Switched off |
 | Filling a form | 5 boxes filled and read back in 1.0 second on a sample booking page |
-| Code edits, 21 held-out tasks on six small projects | 18 right, 2 wrote wrong code, 1 said it could not |
+| Code edits, 21 held-out tasks on three small projects | 18 right, 2 wrote wrong code, 1 said it could not |
 | Real open source issues, 20 from SWE-bench Lite with the right file named. Not a SWE-bench score | A change was offered for 5 and one made the failing test pass. 15 times EDITH said it could not. In 4 it wrote a change in the wrong place |
 | Tasks inside real app windows | 23 of 25 done and proven, 0 wrong effects |
 | Rare facts in chat, 150 SimpleQA questions | Plainly wrong answers fell from 121 to 29. Right answers fell from 3 to 1. The rest are now "I am not sure" |
