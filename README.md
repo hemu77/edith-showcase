@@ -17,7 +17,7 @@
 
 ![The EDITH HUD in 3D, turned to show the front, sides, back, top and underside](assets/edith-hud-3d.gif)
 
-<sub>The EDITH heads-up display, rendered in 3D by EDITH itself. In use it faces you and stays still; here it turns to show every side.</sub>
+<sub>An offscreen rendering of the 3D HUD. You can turn it by hand while EDITH is idle. It faces you again when work starts.</sub>
 
 <br>
 
@@ -40,7 +40,7 @@ Speech, the language model and the display run on the Windows laptop. The packag
 <td width="33%" valign="top">
 
 ### Sourced
-Ask my files checks quoted words against a fresh reading and points to a page, paragraph or cell. Ordinary chat can answer without a file. A real quote can still support the wrong interpretation.
+In Attended mode, Ask my files checks quoted words against a fresh reading and points to a page, paragraph or cell. Ordinary chat can answer without a file. A real quote can still support the wrong interpretation.
 
 </td>
 <td width="33%" valign="top">
@@ -157,7 +157,7 @@ The examples below illustrate the design. The proof pane is a demonstration feat
 - One project that you name, read by code
 - Questions answered with file and line
 - Small edits behind the dialog: rename everywhere, add a parameter, fix from a traceback, write a test
-- Undo for the last change
+- Ask to undo the most recent eligible code edit within 15 minutes
 - Never runs your code; it tells you the command
 
 </td>
@@ -186,7 +186,7 @@ The examples below illustrate the design. The proof pane is a demonstration feat
 <td width="50%" valign="top">
 
 #### Act with your approval
-- Reads and controls Windows apps, only with your approval
+- Attended mode can read and control Windows apps. Protected changes need approval.
 - The governed tool host is disabled in the packaged profiles
 - Native approval dialog plus a spoken phrase, single use
 - A demonstration queue for pending actions discards them on restart
@@ -218,8 +218,8 @@ The examples below illustrate the design. The proof pane is a demonstration feat
 <td width="50%" valign="top">
 
 #### Remember what you choose
-- Personal facts you save on purpose, searchable and deletable
-- Session recall that never leaks between sessions
+- Attended mode includes notes, a list and saved reminders on this laptop.
+- The separate session notebook and memory view are disabled in the packaged profiles.
 - Your documents are never trained into the model
 
 </td>
@@ -228,7 +228,7 @@ The examples below illustrate the design. The proof pane is a demonstration feat
 #### The golden HUD
 - Transparent overlay that sits beside your work
 - Reactor states for listening, thinking, speaking and stopped
-- Answer, source and proof panes linked to the reactor
+- Answer panes linked to the reactor, with a separate proof-pane demonstration
 - Real 3D: layered reactor, thick panes, a readable back side
 - A Control Center for running work and anything waiting on you
 - A pointer ring that shows where a control is, and never clicks
@@ -248,7 +248,7 @@ These are offscreen illustrations with sample content from different builds. The
 
 ![The EDITH HUD answering a question: the answer is written into the front pane while the reactor speaks, and a Control Center in the corner shows one action waiting for the owner](assets/edith-hud-answering.gif)
 
-The answer is written into the front pane while the reactor speaks it. While EDITH works, the chip on the pane counts the seconds. When the answer is complete, the chip names the tier that answered and its time.
+This older sample includes a timing chip that shows how the example answer was selected. The chip is off in the packaged profiles.
 
 The Control Center is at the top left. The example queue explains a proposed action. Approval belongs in the native dialog and the spoken confirmation step.
 
@@ -264,7 +264,7 @@ While EDITH is working in a window, a guard watches for you. Esc twice, a real k
 
 The line under the reactor shows the mode and the words EDITH heard. While it reads a window, a thread of light runs to that window and a chip names the step and counts the seconds. An answer with figures comes back as a table card.
 
-Asked to tick a box, EDITH outlines the control it understood, puts its own gold pointer on it, and asks "May I make this change?". The card has no approve button: the answer is the Windows dialog and the spoken phrase. After the change EDITH reads the window again, and only then says "Done, and I checked it". The chip beside the reactor opens today's changes: what was changed, whether it was checked, and whether it can be undone.
+The example shows EDITH locating a checkbox and asking “May I make this change?” Approval happens in a Windows dialog and a spoken confirmation. EDITH checks the result before saying “Done, and I checked it”. The change list records what EDITH could verify. The UNDO button in this illustration is disconnected in the prototype. Separate spoken or typed commands can undo some recent changes, including eligible code edits.
 
 ### A private draft
 
@@ -329,7 +329,7 @@ The HUD is drawn as real 3D geometry: the reactor's rings sit at different depth
 
 ![The idle EDITH HUD is turned to one side by hand, a caption reads "Demo view, press the reactor to stop, Home faces front", and it returns to the front](assets/edith-hud-demo-turn.gif)
 
-Turning the scene is a demo you do by hand while EDITH is idle. A turned view accepts exactly two things, and the caption names them: a press on the reactor is still Stop, and Home faces it front again. The thin outline round the reactor is the very area the window treats as Stop in that view. Ask it to turn while EDITH is listening, thinking or speaking and it refuses.
+While EDITH is idle, hold the right mouse button on the reactor and drag to turn it. Flick to let it coast. Right-click the turned reactor to face front again. A left press on the turned reactor still means Stop. For the keyboard controls, hold Ctrl+Alt+Shift and use the arrows to turn or Home to reset. The older animation shortens that shortcut to “Home”.
 
 
 ## Safety by design
@@ -338,12 +338,12 @@ Turning the scene is a demo you do by hand while EDITH is idle. A turned view ac
 |---|---|
 | Stop stays available | Stop does not depend on an owner voice check or an action approval |
 | Your hands win | With the hard stop guard on, Esc twice or any real key, click or mouse movement ends an action run, and a new approval is needed to continue |
-| The display never approves | Actions need the native Windows dialog and a spoken phrase; the HUD only shows the state |
+| The display never approves | Protected changes need the native Windows dialog and a spoken phrase. The HUD shows the state. |
 | Text is data | Instructions found in documents, web pages, mail, code files, control names or the screen are never followed |
 | Source checks | Ask my files checks quoted words against the file. A citation cannot guarantee that the answer interprets the right row or year. |
 | Verdicts are computed | Whether a task is done is decided by code over evaluated checks, not by the model |
-| Waiting actions fail closed | A restart, an expiry, a Stop or a changed window releases a waiting action; it is never run later by surprise |
-| Tools are contained | Tool servers start with a minimal environment with secrets removed, and Stop ends the whole process tree |
+| Waiting for approval | Stop, expiry and a changed target cancel pending approval. The 24 December build can leave a restart scheduled if the process exits during its countdown. |
+| Optional tool host | The demonstration host limits the environment and can stop child processes. The packaged profiles have no configured tool servers. |
 | One provider per action | A failed desktop action is never retried through a second provider |
 | Network visibility | The development ledger can record external endpoints without packet contents. It is disabled in the packaged profiles. |
 | No connection of its own | For a web page EDITH reads what your browser already shows. It does not fetch, download or call a web service |
@@ -385,21 +385,22 @@ Raw recordings and other private data stay outside the repository and are refere
 
 ## How it is tested
 
-EDITH is a working prototype on one Windows laptop. The checks below span several builds. Answers were generated locally. Scoring included scripts and AI graders, with some scoring done separately. No human review of the open-answer or reply grades is documented.
+EDITH is a working prototype on one Windows laptop. Only the automated suite and package checks below ran on the 24 December build described here. The other figures come from earlier runs. Model answers were generated locally. Some checks used no model. Scoring included scripts and AI graders, some running separately. No human review of the open-answer or reply grades is documented.
 
 | What was measured | Result |
 |---|---|
 | 24 December build, automated tests | 11,831 passed, 52 skipped and 4 failed. A restricted PowerShell host blocked four variants of the same startup test. |
 | Same build, package checks | 10 of 10 groups passed. The checks included native windows, document reads and changes on copies. Approval signals for changes were simulated. |
-| Earlier reply check, 40 tasks on five threads | AI graders rated 31 of 40 usable with or without edits, up from 28. Of 38 drafting tasks, 9 produced a draft rated ready as written. Two more tasks were promise lookups. Two drafts got a fact wrong, two made a decision for the owner and one greeted the wrong person. Changes followed this check. |
+| Earlier reply check, 40 tasks on five threads | AI graders accepted 31 of 40 with or without edits, up from 28. They gave 11 top grades, including two promise lookups. Of 38 drafting requests, 36 produced drafts and nine were rated ready as written. Two drafts got a fact wrong, two decided for the owner and one greeted the wrong person. Changes followed this check. |
 | Sample web tasks, first scored Edge pass | 34 of 36 correct. |
 | First held-out public-page set, eight pages | 19 of 24 correct in Edge and 19 of the same 24 in Chrome. The checks accepted two missing-list replies that also named a row. |
-| Second held-out public-page set, six other pages in Edge | 5 of 16 correct. Ten questions asked for a list absent from the page. In all ten, EDITH reported the absence but also named a row. The stricter check counted each as wrong. Three correct outcomes were requests that should do nothing. |
+| Second held-out public-page set, six other pages in Edge | 5 of 16 correct. Thirteen requests concerned missing lists or controls. In all ten missing-list replies, EDITH reported the absence but still named a row. The stricter check counted each as wrong. Three correct outcomes involved missing controls. |
 | Model selection of a link, 20 development cases | 16 of 20 correct. It chose a link in two of four cases that required no selection. This feature is disabled. |
 | Sample booking form | Five fields filled and read back in 1.01 seconds in one Edge run. |
 | Code edits, 21 held-out tasks on three small projects | 18 correct changes, two wrong edits and one refusal. |
-| Custom exercise on 20 issues drawn from SWE-bench Lite | With the file named, five edits were proposed and two reached test execution. One fixed the failing test. When EDITH searched, none of three edits reached test execution. No fix was verified in that setting. This exercise has no official SWE-bench score. |
-| Earlier app-window tasks, without a model | 23 of 25 met their checks, including 12 expected refusals or unchanged states. Zero wrong effects were recorded. |
+| Custom exercise on 20 issues drawn from SWE-bench Lite | With the file named, EDITH proposed five edits and declined 15. Four edits landed outside the intended function. Two reached test execution and one passed. In the search setting, none of three edits reached test execution, leaving zero verified successes. This exercise has no official SWE-bench score. |
+| First held-out app-window run | 12 of 20 after a stale result was excluded. The run review flagged two unrequested presses. |
+| After fixes, 25 new app-window tasks without a model | 23 of 25 met their checks, including 12 expected refusals or unchanged states. Zero wrong effects were recorded. |
 | Earlier chat check, 150 SimpleQA questions | Plainly wrong answers fell from 121 to 29. Correct answers fell from 3 to 1. The later run also had one hedged wrong guess and 119 unanswered questions. |
 | Earlier easy facts | 119 of 125 plainly correct, previously 122. |
 | Earlier school maths, 150 GSM8K questions | 128 correct, previously 123. The sample does not establish an improvement. |
@@ -410,17 +411,17 @@ EDITH is a working prototype on one Windows laptop. The checks below span severa
 
 The two public-page sets used different questions and scoring rules. They replayed saved accessibility trees. Proposed clicks were logged without acting on the sites. A later wording change has no new held-out score here. Replays of previously seen tasks are excluded.
 
-The app-window, chat, maths, Python, instruction-following and document rows come from earlier revisions. They do not measure the 24 December build that passed the package checks. The Python and instruction-following totals come from the earlier report. Individual verdicts were unavailable for a recount.
+App windows, chat, maths, Python, instruction following and document answers have yet to be measured on that exact build. The Python and instruction-following totals come from the earlier report. Individual verdicts were unavailable for a recount.
 
 ## Status and roadmap
 
 EDITH is a working prototype in active development, built and used on one Windows laptop.
 
-**Starting the prototype.** Practice is the default. It offers local typed chat and voice practice without desktop actions. Choose Attended at launch for live voice, screen questions and the pointer ring. Protected desktop changes require a verified owner, a Windows Yes and the current spoken phrase. They stay blocked if the owner check is unavailable.
+**Starting the prototype.** Practice is the default. It offers local typed chat and voice practice without desktop actions. Choose Attended at launch for live voice, screen questions, document and sheet reading, notes and the pointer ring. Protected changes require a verified owner, a Windows Yes and the current spoken phrase. They stay blocked if the owner check is unavailable.
 
-**Packaged settings.** The local model, local speech, 3D HUD, Control Center, hard Stop guard, idle speech unloading and desktop control provider are configured. Ask my files checks quotes on its own answer path. Six optional display parts are enabled on this laptop through the launcher’s third choice. They show the words heard, elapsed step time, a thread to the window, a pointer, answer cards and recent changes.
+**Display and controls.** The local model, local speech, 3D HUD, Control Center, hard Stop guard, idle speech unloading and desktop control provider are configured. Six optional display parts are enabled on this laptop. The launcher’s third choice toggles them. They show the words heard, elapsed step time, a thread to the window, a pointer, answer cards and recent changes.
 
-**Disabled in the packaged profiles.** The proof pane, run receipts, task authority, “needs you” queue, reflex ladder, timing chip, network ledger, talk-over, governed tool host and free wording of commands are separate development features. No tool servers are configured. The deictic HUD outline and nudge pause are off. Model selection of links is disabled in code.
+**Disabled in the packaged profiles.** The proof pane, run receipts, task authority, “needs you” queue, reflex ladder, timing chip, network ledger, talk-over, governed tool host and free wording of commands are separate development features. No tool servers are configured. The optional outline for “this” and the nudge pause are off. Model selection of links is disabled in code.
 
 **Limits.** Read every draft and verify web answers against the page. EDITH often declines rare facts. Its PDF reader can confuse rows or years. A code edit still needs independent tests. The package checks do not establish a real owner’s spoken approval, playback over speakers or safe power actions.
 
