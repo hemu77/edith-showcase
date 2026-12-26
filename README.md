@@ -34,19 +34,19 @@
 <td width="33%" valign="top">
 
 ### Local
-Speech, the language model and the display all run on your own Windows machine. Nothing is sent to a cloud model by default, and an egress ledger can measure that instead of asking you to trust it.
+Speech, the language model and the display run on the Windows laptop. The packaged profiles use local models. The optional network log shown below is disabled.
 
 </td>
 <td width="33%" valign="top">
 
 ### Sourced
-Every answer shows the file and the exact lines it came from, and a quote is checked against the file before it is shown. Finished work gets a receipt whose verdict is computed by code.
+Ask my files checks quoted words against a fresh reading and points to a page, paragraph or cell. Ordinary chat can answer without a file. A real quote can still support the wrong interpretation.
 
 </td>
 <td width="33%" valign="top">
 
 ### Governed
-EDITH can act on your desktop, but only after the native Windows approval dialog and a spoken confirmation. Stop always works, and a hard stop guard lets your own keyboard or mouse take control back.
+Protected desktop changes require a native Windows dialog and a spoken confirmation. The reactor can stop a request. During guarded input, your keyboard or mouse can take control back.
 
 </td>
 </tr>
@@ -56,9 +56,9 @@ EDITH can act on your desktop, but only after the native Windows approval dialog
 
 - **Reads the web page you have open.** Ask for a summary, the deadlines, the cheapest row with at least 4 stars, or a table of names and prices. EDITH reads what your own browser already shows and opens no connection itself.
 - **Acts on a page when told.** Open the second result, sort by price, search the site, fill in a form from details you gave. Filling asks once and sends nothing. Pressing Send is a second yes.
-- **Drafts mail and chat replies as you.** "Read the one above and write a reply as me for the one below." The draft appears in the HUD, marked private. A question only you can answer is handed back to you. Putting the draft in and sending it are two separate approvals.
+- **Drafts mail and chat replies.** Ask for a reply to the thread on screen. The HUD marks the draft private. Review names, commitments and any decision that belongs to you. Inserting a draft and sending it need separate approvals.
 - **Works on a code project.** Where is the login handled, who calls this function, rename it everywhere, add a parameter, fix this traceback, write a test, undo that. Answers name the file and the line. EDITH never runs your code. It tells you the command.
-- **Works the PC by plain words.** Open apps, folders and settings pages, set the volume, press one control or do a few steps inside an app, take several requests in one sentence. Anything that changes, sends, closes or deletes still asks first.
+- **Works the PC by plain words.** Open apps, folders and settings pages, set the volume, press a control or request several steps. Protected changes require approval.
 - **Asks your files and keeps notes.** Answers from folders you named, with the exact words and where they stand. Notes, a list, and reminders that outlast a restart.
 - **Says "I am not sure".** A second look in code now stops most confident wrong facts in chat. See [How it is tested](#how-it-is-tested).
 - **A HUD that shows each step.** The words it heard, the current step and the seconds, a thread to the window it reads, its own pointer on the control it is about to change, tables as cards, and a list of today's changes.
@@ -66,6 +66,8 @@ EDITH can act on your desktop, but only after the native Windows approval dialog
 The new abilities run in Attended mode, which is chosen at each start. The default start is Practice mode, where EDITH answers and nothing acts. See [Status and roadmap](#status-and-roadmap).
 
 ## What it feels like
+
+The examples below illustrate the design. The proof pane is a demonstration feature.
 
 > **You** (hotkey) &nbsp; *What did the energy report say about peak demand?*
 >
@@ -105,8 +107,8 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 - Wake by hotkey, voice or typing
 - Local speech recognition and local speech output
 - Checks the owner's voice before acting
-- **Stop** is instant: voice, hotkey or a click on the reactor
-- Interrupt her by talking over her (with headphones)
+- Request Stop by voice, hotkey or a click on the reactor
+- The separate talk-over demonstration uses headphones and is disabled in the packaged profiles
 - Speaks the answer while it is still being written
 - Stays quiet and answers on screen while you are on a call
 
@@ -116,10 +118,10 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 #### Read your documents
 - PDF, Word, Excel, PowerPoint, CSV, Markdown and text
 - Scanned PDFs through local OCR
-- Quotes the exact lines it used
+- Check quotes against the source in Ask my files
 - Compares pinned sources and labels each claim
-- Searches a whole folder with line-level proof
-- Says "I don't know" instead of guessing
+- Search a named folder with a reference to the matching passage
+- Ask for clarification when evidence is missing. Check the source before relying on the answer.
 - Ignores instructions planted inside documents
 
 </td>
@@ -128,12 +130,12 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 <td width="50%" valign="top">
 
 #### Read the page you have open
-- Any page in your own browser: summary, deadlines, "what does it say about refunds"
+- Read accessible page content in Edge or Chrome and ask for a summary, deadlines or a specific fact
 - Rows compared by code: cheapest, best rated, counts, a table of names and prices
 - Open a result, go to the next page, sort, search the site
 - Fills a form from details you gave, reads it back, and sends nothing
 - Opens no connection of its own
-- Says so when the page has no list of the kind you asked about
+- Check whether the requested list is present. See the two public-page tests below.
 
 </td>
 <td width="50%" valign="top">
@@ -142,7 +144,7 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 - Mail and chat pages: summarise a thread, "what did I promise", which mails need an answer
 - Writes a reply as you from what stands above it
 - The draft is shown in the HUD, marked private, and read aloud only when asked
-- Hands back what only you can decide
+- Flags some open decisions for review. Check the draft before using it.
 - Make it shorter, change the language, then put it in
 - Sending is its own step with its own yes
 
@@ -165,7 +167,7 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 - Open apps, folders, files and settings pages; volume, windows, screenshot, lock
 - One control or a few steps inside an app, found by its name
 - Several requests in one sentence, each change asked about by itself
-- Notes, a list, timers and reminders that outlast a restart
+- Keep notes, lists and saved reminders across restarts. Short timers last only for the current session.
 - "Ask my files" over folders you named, with the exact words
 
 </td>
@@ -173,7 +175,7 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 <tr>
 <td width="50%" valign="top">
 
-#### Show its work
+#### Show its work (demonstration features)
 - **"Show me why"** pane that leads with the verdict, then file, lines, fingerprint and timings
 - Warns when a file changed after the answer
 - A run receipt for finished work: what was heard, planned, checked and done
@@ -185,9 +187,9 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 
 #### Act with your approval
 - Reads and controls Windows apps, only with your approval
-- Can run tools through a governed host (opt-in, off in the packaged build)
+- The governed tool host is disabled in the packaged profiles
 - Native approval dialog plus a spoken phrase, single use
-- A "needs you" queue that fails closed: after a restart, a waiting action is released, never run
+- A demonstration queue for pending actions discards them on restart
 - Reports what really happened, from the recorded run
 
 </td>
@@ -198,15 +200,15 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 #### Stay in control
 - Hard stop: Esc twice, or any real key press, click or mouse movement, ends an action run
 - The HUD then says "You took over" and whether anything more was sent
-- Stop also closes every tool process EDITH started, children included
-- One task authority owns every task, so Stop reaches all of them at once
+- The optional tool host can stop a running tool and its child processes
+- The task authority is a separate feature, disabled in the packaged profiles
 
 </td>
 <td width="50%" valign="top">
 
 #### Answer fast when it can
-- A reflex ladder: fixed rules, then verified per-app memory, then a small classifier
-- The local language model runs only when those tiers pass
+- A separate demonstration uses fixed rules, per-app memory and a small classifier
+- That demonstration can fall back to a local language model
 - The tiers only propose; approvals still apply to anything that changes your machine
 - Speech models load when first needed and unload when idle
 
@@ -240,7 +242,7 @@ The new abilities run in Attended mode, which is chosen at each start. The defau
 
 ## The HUD today
 
-Every picture below is drawn by EDITH's own HUD code, offscreen, with sample content.
+These are offscreen illustrations with sample content from different builds. The timing chip, proof pane and “needs you” queue illustrate features outside the packaged profiles.
 
 ### Answering, with the Control Center
 
@@ -248,7 +250,7 @@ Every picture below is drawn by EDITH's own HUD code, offscreen, with sample con
 
 The answer is written into the front pane while the reactor speaks it. While EDITH works, the chip on the pane counts the seconds. When the answer is complete, the chip names the tier that answered and its time.
 
-The Control Center sits in the top left corner. Its "needs you" card states what EDITH wants to do, why, and with which arguments. There is no approve button on it, on purpose: approval happens in the Windows dialog or by the spoken phrase, never on the display. The badge beside the title reads **ON DEVICE** in gold only while a running egress ledger has counted no connection leaving the machine.
+The Control Center is at the top left. The example queue explains a proposed action. Approval belongs in the native dialog and the spoken confirmation step.
 
 ### You took over
 
@@ -281,7 +283,7 @@ A reply that EDITH wrote for you gets its own pane, marked private and not saved
 </td>
 <td width="54%" valign="top">
 
-Simple requests should not wait for a language model. EDITH tries a ladder of cheap tiers and stops at the first one that is confident:
+This demonstration routes simple requests through several stages. It is disabled in the packaged profiles.
 
 1. **Rules.** Fixed phrases mapped to controls that are already registered as safe.
 2. **Memory.** Per-app rows, written only after a verified result that you did not object to.
@@ -334,16 +336,16 @@ Turning the scene is a demo you do by hand while EDITH is idle. A turned view ac
 
 | Principle | How EDITH enforces it |
 |---|---|
-| Stop always works | Stop never depends on a setting, a voice check or a feature flag |
+| Stop stays available | Stop does not depend on an owner voice check or an action approval |
 | Your hands win | With the hard stop guard on, Esc twice or any real key, click or mouse movement ends an action run, and a new approval is needed to continue |
 | The display never approves | Actions need the native Windows dialog and a spoken phrase; the HUD only shows the state |
 | Text is data | Instructions found in documents, web pages, mail, code files, control names or the screen are never followed |
-| Quotes are real | A quote is matched against the file before it is shown as a source |
+| Source checks | Ask my files checks quoted words against the file. A citation cannot guarantee that the answer interprets the right row or year. |
 | Verdicts are computed | Whether a task is done is decided by code over evaluated checks, not by the model |
 | Waiting actions fail closed | A restart, an expiry, a Stop or a changed window releases a waiting action; it is never run later by surprise |
 | Tools are contained | Tool servers start with a minimal environment with secrets removed, and Stop ends the whole process tree |
 | One provider per action | A failed desktop action is never retried through a second provider |
-| Privacy is measured | An egress ledger records every endpoint outside the machine that EDITH's processes connect to. It observes only and reads no packet contents |
+| Network visibility | The development ledger can record external endpoints without packet contents. It is disabled in the packaged profiles. |
 | No connection of its own | For a web page EDITH reads what your browser already shows. It does not fetch, download or call a web service |
 | Sending takes two yeses | Putting a draft into the box and pressing Send are separate changes with separate approvals. If the recipient changed after you were asked, nothing is sent |
 | The model does not pick the risky button | A request that sends or deletes is never worked out by the model: you name the button. The model's own choice of a link is switched off |
@@ -383,42 +385,46 @@ Raw recordings and other private data stay outside the repository and are refere
 
 ## How it is tested
 
-Everything below was measured on one Windows laptop with the small local model. The samples are small and most were scored once. Open answers were graded by AI agents, not by people. The weak results are listed with the good ones.
+EDITH is a working prototype on one Windows laptop. The checks below span several builds. Answers were generated locally. Scoring included scripts and AI graders, with some scoring done separately. No human review of the open-answer or reply grades is documented.
 
 | What was measured | Result |
 |---|---|
-| Automated tests | 11,831 passed and 4 failed. The 4 are one startup test in four variants |
-| Acceptance on the sealed package | 10 of 10 groups passed: dependencies, the approval dialog, launch, the HUD, documents, form controls and Office |
-| Reply drafts, 40 held-out tasks, each draft read once by an AI agent | 31 of 40 usable, 11 of 40 could be sent as written. 2 drafts stated a wrong fact, 2 decided something that was the owner's to decide, 1 greeted the wrong person. The older code scored 28 of 40, and the difference is inside the noise |
-| Web page tasks, 16 held-out tasks on 6 public pages new to EDITH | 5 of 16 right. In most misses the page had no list of the kind asked about; EDITH said so but still named a row. That wording was changed afterwards and has not been scored on fresh pages |
-| Letting the model choose a link | 16 of 20 right, but for 2 of 4 requests that should press nothing it picked a link that acts. Switched off |
-| Filling a form | 5 boxes filled and read back in 1.0 second on a sample booking page |
-| Code edits, 21 held-out tasks on three small projects | 18 right, 2 wrote wrong code, 1 said it could not |
-| Real open source issues, 20 from SWE-bench Lite with the right file named. Not a SWE-bench score | A change was offered for 5 and one made the failing test pass. 15 times EDITH said it could not. In 4 it wrote a change in the wrong place |
-| Tasks inside real app windows | 23 of 25 done and proven, 0 wrong effects |
-| Rare facts in chat, 150 SimpleQA questions | Plainly wrong answers fell from 121 to 29. Right answers fell from 3 to 1. The rest are now "I am not sure" |
-| Easy facts | 119 of 125 right, was 122 |
-| School maths, 150 GSM8K questions | 128 right, was 123, inside the noise |
-| Small Python functions, 150 MBPP tasks | 101 right, unchanged |
-| Following stated instructions, 150 IFEval prompts | 121 followed fully, unchanged |
-| Questions on real documents | Right answers rose from 14 to 23 of 95 answerable. Wrong answers also rose, from 11 to 25 of 117, and are now worded as a reading to check against the quoted line |
+| 24 December build, automated tests | 11,831 passed, 52 skipped and 4 failed. A restricted PowerShell host blocked four variants of the same startup test. |
+| Same build, package checks | 10 of 10 groups passed. The checks included native windows, document reads and changes on copies. Approval signals for changes were simulated. |
+| Earlier reply check, 40 tasks on five threads | AI graders rated 31 of 40 usable with or without edits, up from 28. Of 38 drafting tasks, 9 produced a draft rated ready as written. Two more tasks were promise lookups. Two drafts got a fact wrong, two made a decision for the owner and one greeted the wrong person. Changes followed this check. |
+| Sample web tasks, first scored Edge pass | 34 of 36 correct. |
+| First held-out public-page set, eight pages | 19 of 24 correct in Edge and 19 of the same 24 in Chrome. The checks accepted two missing-list replies that also named a row. |
+| Second held-out public-page set, six other pages in Edge | 5 of 16 correct. Ten questions asked for a list absent from the page. In all ten, EDITH reported the absence but also named a row. The stricter check counted each as wrong. Three correct outcomes were requests that should do nothing. |
+| Model selection of a link, 20 development cases | 16 of 20 correct. It chose a link in two of four cases that required no selection. This feature is disabled. |
+| Sample booking form | Five fields filled and read back in 1.01 seconds in one Edge run. |
+| Code edits, 21 held-out tasks on three small projects | 18 correct changes, two wrong edits and one refusal. |
+| Custom exercise on 20 issues drawn from SWE-bench Lite | With the file named, five edits were proposed and two reached test execution. One fixed the failing test. When EDITH searched, none of three edits reached test execution. No fix was verified in that setting. This exercise has no official SWE-bench score. |
+| Earlier app-window tasks, without a model | 23 of 25 met their checks, including 12 expected refusals or unchanged states. Zero wrong effects were recorded. |
+| Earlier chat check, 150 SimpleQA questions | Plainly wrong answers fell from 121 to 29. Correct answers fell from 3 to 1. The later run also had one hedged wrong guess and 119 unanswered questions. |
+| Earlier easy facts | 119 of 125 plainly correct, previously 122. |
+| Earlier school maths, 150 GSM8K questions | 128 correct, previously 123. The sample does not establish an improvement. |
+| Earlier Python functions, 150 MBPP tasks | 101 correct in each run, as reported. The prompts included a first assertion. |
+| Earlier instruction following, 150 IFEval prompts | 121 fully followed in each run, as reported on a reused sample. |
+| Earlier real-document questions | Correct answers rose from 14 to 23 of 95 answerable questions. Wrong answers also rose, from 11 to 25 across all 117 questions. A later change asks the reader to check some paraphrases against the quoted line. |
 | Free wording of commands | 2 wrong actions in 80 sentences, so it stays off |
 
-The rows on app windows, chat, maths, Python, instructions and documents were measured on an earlier build of the same day.
+The two public-page sets used different questions and scoring rules. They replayed saved accessibility trees. Proposed clicks were logged without acting on the sites. A later wording change has no new held-out score here. Replays of previously seen tasks are excluded.
+
+The app-window, chat, maths, Python, instruction-following and document rows come from earlier revisions. They do not measure the 24 December build that passed the package checks. The Python and instruction-following totals come from the earlier report. Individual verdicts were unavailable for a recount.
 
 ## Status and roadmap
 
 EDITH is a working prototype in active development, built and used on one Windows laptop.
 
-**Two ways to start.** Practice is the default: typed chat in the HUD, answers only, nothing acts. Attended is chosen at each start: voice is live, and the page, mail, code, app and PC abilities work, with every change behind the Windows dialog and the spoken phrase.
+**Starting the prototype.** Practice is the default. It offers local typed chat and voice practice without desktop actions. Choose Attended at launch for live voice, screen questions and the pointer ring. Protected desktop changes require a verified owner, a Windows Yes and the current spoken phrase. They stay blocked if the owner check is unavailable.
 
-**On in the packaged build:** the local model, local speech, sourced answers with checked quotes, approvals, Stop, the 3D HUD, the Control Center, the hard stop guard, tool containment, idle unloading of speech models, the new desktop control provider, and six HUD parts: the heard line, the step with its seconds, the thread to the window being read, EDITH's pointer, answer cards and the list of changes. The pointer ring and questions about the screen are on in Attended mode only.
+**Packaged settings.** The local model, local speech, 3D HUD, Control Center, hard Stop guard, idle speech unloading and desktop control provider are configured. Ask my files checks quotes on its own answer path. Six optional display parts are enabled on this laptop through the launcher’s third choice. They show the words heard, elapsed step time, a thread to the window, a pointer, answer cards and recent changes.
 
-**Opt-in, off by default:** the "Show me why" pane and run receipts, the task authority and the "needs you" queue, the reflex ladder and its timing chip, the egress ledger, talking over EDITH, tools through the governed host, free wording of commands, the outline for what "this" means, and the model's own choice of a link on a web page.
+**Disabled in the packaged profiles.** The proof pane, run receipts, task authority, “needs you” queue, reflex ladder, timing chip, network ledger, talk-over, governed tool host and free wording of commands are separate development features. No tool servers are configured. The deictic HUD outline and nudge pause are off. Model selection of links is disabled in code.
 
-**Honest limits:** reply drafts and web page answers are wrong too often to use unread, as the table above shows. Without a document EDITH mostly cannot answer rare facts and now says so. Answers from PDF tables can mix up rows or years. It cannot be relied on to fix real code issues. Talking over EDITH needs headphones. On the build before this one, the owner's live voice with a real spoken yes, sound through the speakers and the power actions had not yet been run for real. Every number here comes from small samples on one machine.
+**Limits.** Read every draft and verify web answers against the page. EDITH often declines rare facts. Its PDF reader can confuse rows or years. A code edit still needs independent tests. The package checks do not establish a real owner’s spoken approval, playback over speakers or safe power actions.
 
-**Next:** attended hours with the owner's real voice, fresh held-out pages and mail threads after the latest fixes, talking over EDITH on speakers, and turning the opt-in features on one at a time.
+**Next.** Check voice and Stop with the owner present, and evaluate new mail and web tasks on material kept separate from development.
 
 The source code and research materials are private; demonstrations are available on request.
 
